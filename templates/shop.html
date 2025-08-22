@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Shop GIFs{% endblock %}
+
+{% block content %}
+<div class="shop-container">
+    <h1>Available GIFs</h1>
+    <div class="gif-grid" id="gif-container">
+        {% for gif in gifs %}
+        <div class="gif-card">
+            <img src="{{ url_for('static', filename='images/' + gif.image) }}" alt="{{ gif.title }}">
+            <h3>{{ gif.title }}</h3>
+            <p class="price">${{ "%.2f"|format(gif.price) }}</p>
+            <button class="buy-button" onclick="addToCart({{ gif.id }})">Add to Cart</button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/shop.js') }}"></script>
+{% endblock %}
